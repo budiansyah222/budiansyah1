@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>TINGGI BADAN</h3>
+    <input type="number" id="tinggi_badan"/>
+
+    <h3>BERAT BADAN</h3>
+    <input type="number" id="berat_badan"/>
+
+    <button onclick="HitungBMI()">HITUNG BMI</button>
+    <div id="hasil"></div>
+    <img id="gambar" width="200px">
+
+    <script>
+        function HitungBMI(){
+            let bb = document.getElementById("berat_badan").value;
+            let tb = document.getElementById("tinggi_badan").value;
+            let tbCM= tb / 100;
+            let kategori="";
+            let hasilBMI = bb / (tbCM*tbCM);
+            let gambarBmi = document.getElementById("gambar");
+           
+            if( hasilBMI < 18.5){
+            kategori ="kurus"
+            gambar ="kurus.jpg"
+            } else if (hasilBMI >= 18.5 && hasilBMI < 25 ){
+                kategori = "normal";
+                gambar = "normal.jpg"
+            } else if (hasilBMI >= 25 && hasilBMI < 30 ){
+                kategori = "Gemuk";
+                gambar = "gemuk.jpg"
+            } else{
+                kategori = "Obesitas";
+                gambar = "obesitas.jpg"
+            }
+            
+        let wadah = document.getElementById("hasil");
+            wadah.innerHTML = " HASIL BMI ANDA : " + hasilBMI.toFixed(2) + "<br>" + kategori ;
+            document.getElementById("gambar").src = gambar
+            
+        }
+    </script>
+</body>
+</html>
